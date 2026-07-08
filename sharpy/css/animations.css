@@ -1,0 +1,70 @@
+/* ============================================================
+   ANIMATIONS — keyframes + reveal base states
+   (GSAP handles scroll-driven reveals; these are CSS fallbacks
+    and looping ambient animations)
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* Hero rotator: 4 words stacked vertically; wrapper translates by
+   one line (-1.6em) each step. The wrapper is 4×1.6em tall, container
+   is 1.6em with overflow hidden, so each word shows in turn. */
+.hero__rotator-words em { display: block; height: 1.6em; line-height: 1.6em; font-style: normal; color: var(--accent); }
+.hero__rotator-words { animation: rotator 8s infinite; }
+@keyframes rotator {
+  0%, 20%    { transform: translateY(0); }
+  25%, 45%   { transform: translateY(-1.6em); }
+  50%, 70%   { transform: translateY(-3.2em); }
+  75%, 100%  { transform: translateY(-4.8em); }
+  /* loop snaps -4.8em → 0 instantly (word 4 → word 1), like a ticker */
+}
+
+/* ---------- Reveal base states (JS adds .is-in to trigger) ---------- */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+[data-reveal].is-in { opacity: 1; transform: translateY(0); }
+
+/* Word-by-word reveal: spans injected by JS */
+[data-reveal-words] .word { display: inline-block; overflow: hidden; vertical-align: top; }
+[data-reveal-words] .word > span { display: inline-block; transform: translateY(110%); transition: transform 0.8s var(--ease); }
+[data-reveal-words].is-in .word > span { transform: translateY(0); }
+
+/* Staggered children reveal */
+[data-reveal-stagger] { opacity: 0; transform: translateY(36px) scale(0.98); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+[data-reveal-stagger].is-in { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Hero split lines — start hidden below the mask; JS reveals them.
+   .no-js / reduced-motion fallback handled in JS by clearing transform. */
+.hero__title .line > span { will-change: transform; transform: translateY(110%); }
+.hero__meta, .hero__scroll, .hero__marquee { opacity: 0; }
+
+/* Reveal lines (eyebrow etc.) */
+.reveal-line { opacity: 0; transform: translateY(16px); transition: opacity 0.8s var(--ease) 0.2s, transform 0.8s var(--ease) 0.2s; }
+.reveal-line.is-in { opacity: 1; transform: translateY(0); }
+
+/* Float helper class (applied to pseudo-3D blobs if any) */
+.is-floating { animation: float 7s ease-in-out infinite; }
+
+/* When everything is loaded, body fades up the content layer */
+.app-loading main, .app-loading .footer, .app-loading .nav { opacity: 0; }
+.app-ready main, .app-ready .footer, .app-ready .nav { opacity: 1; transition: opacity 0.8s ease; }

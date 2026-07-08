@@ -1,0 +1,70 @@
+/* ============================================================
+   RESPONSIVE — breakpoints: ≤1080, ≤860, ≤620
+   No horizontal scroll at any width.
+   ============================================================ */
+
+/* ---------- Laptop / small desktop ---------- */
+@media (max-width: 1080px) {
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing__grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .plan--featured { order: -1; }
+  .gallery { columns: 2; }
+  .about__cards { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 860px) {
+  .nav__links, .nav__cta { display: none; }
+  .nav__burger { display: flex; }
+
+  .about__grid { grid-template-columns: 1fr; }
+  .about__media { max-width: 420px; }
+  .about__badge { right: 1rem; }
+
+  .timeline { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; }
+  .timeline__line { display: none; }
+
+  .faq__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: 1fr; }
+
+  .section__head--row { align-items: flex-start; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 620px) {
+  :root { --section-y: clamp(4.5rem, 12vh, 7rem); }
+
+  body { cursor: auto; }
+  .cursor { display: none; } /* native cursor on touch/small screens */
+
+  .hero { padding-top: 6rem; }
+  .hero__meta { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+  .hero__cta { width: 100%; }
+  .hero__cta .btn { flex: 1; justify-content: center; }
+  .hero__scroll { display: none; }
+
+  .services__grid { grid-template-columns: 1fr; }
+  .gallery { columns: 1; }
+  .about__cards { grid-template-columns: 1fr; }
+
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .footer__social { flex-wrap: wrap; gap: 1rem 1.4rem; }
+
+  /* Instagram callout: compact pill on phones */
+  .ig { border-radius: var(--radius-lg); padding: 1rem 1.1rem; gap: 0.9rem; }
+  .ig__text i { display: none; }
+  .ig__btn span { display: none; }
+  .ig__btn { padding: 0.7rem; }
+}
+
+/* ---------- Touch devices: disable hover-only & custom cursor ---------- */
+@media (hover: none) {
+  body, a, button, [data-cursor] { cursor: auto; }
+  .cursor { display: none; }
+}
+
+/* ---------- Reduced motion: kill ambient loops ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track, .hero__rotator-words, .hero__scroll-line, .hero__eyebrow .dot { animation: none !important; }
+  .bg-canvas, .particle-canvas { display: none; }
+}

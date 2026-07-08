@@ -1,0 +1,5 @@
+# robots.txt — Sharpy Graphix
+User-agent: *
+Allow: /
+
+Sitemap: https://sharpygraphix.com/sitemap.xml

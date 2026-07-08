@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO ============ -->
+  <title>Sharpy Graphix — Kreatívne vizuály, na ktoré značky nezabudnú</title>
+  <meta name="description" content="Sharpy Graphix je kreatívne štúdio pre video produkciu, motion grafiku, branding a vizuálnu identitu. Odvážne vizuály, ktoré sa nedajú prehliadnuť." />
+  <meta name="author" content="Sharpy Graphix" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://sharpygraphix.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sk_SK" />
+  <meta property="og:title" content="Sharpy Graphix — Kreatívne vizuály, na ktoré značky nezabudnú" />
+  <meta property="og:description" content="Video produkcia, motion grafika, branding a vizuálna identita. Odvážne vizuály, ktoré sa nedajú prehliadnuť." />
+  <meta property="og:image" content="images/sharpy-portrait.jpg" />
+  <meta property="og:url" content="https://sharpygraphix.com/" />
+  <meta property="og:site_name" content="Sharpy Graphix" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sharpy Graphix — Kreatívne vizuály" />
+  <meta name="twitter:description" content="Video produkcia, motion grafika, branding a vizuálna identita." />
+  <meta name="twitter:image" content="images/sharpy-portrait.jpg" />
+
+  <!-- Favicon placeholder (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='60' font-weight='bold' text-anchor='middle' fill='%23FE7F2D'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- ============ Fonts ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ============ Styles (modular) ============ -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- No-JS fallback: reveal all content immediately if scripts are disabled -->
+  <noscript>
+    <style>
+      .loader { display: none !important; }
+      .hero__title .line > span { transform: none !important; }
+      .hero__meta, .hero__scroll, .hero__marquee { opacity: 1 !important; }
+      [data-reveal], [data-reveal-words], [data-reveal-stagger], .reveal-line { opacity: 1 !important; transform: none !important; }
+      [data-reveal-words] .word > span { transform: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <!-- ============================================================= -->
+  <!-- LOADING SCREEN                                                  -->
+  <!-- ============================================================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__logo">
+        <span class="loader__mark">S</span>
+        <span class="loader__word">Sharpy<em>Graphix</em></span>
+      </div>
+      <div class="loader__bar">
+        <div class="loader__fill" id="loaderFill"></div>
+      </div>
+      <div class="loader__count"><span id="loaderCount">0</span><i>%</i></div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- CUSTOM CURSOR                                                   -->
+  <!-- ============================================================= -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursorDot"></div>
+    <div class="cursor__ring" id="cursorRing"><span class="cursor__label" id="cursorLabel"></span></div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- SCROLL PROGRESS BAR                                            -->
+  <!-- ============================================================= -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <!-- ============================================================= -->
+  <!-- BACKGROUND LAYERS (3D + particles)                            -->
+  <!-- ============================================================= -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
+
+  <!-- ============================================================= -->
+  <!-- NAVIGATION                                                     -->
+  <!-- ============================================================= -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" data-cursor="hover">
+      <span class="nav__mark">S</span>
+      <span class="nav__name">Sharpy<em>Graphix</em></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Hlavná navigácia">
+      <a href="#about" data-cursor="hover">O mne</a>
+      <a href="#services" data-cursor="hover">Služby</a>
+      <a href="#work" data-cursor="hover">Práce</a>
+      <a href="#pricing" data-cursor="hover">Cenník</a>
+      <a href="#contact" data-cursor="hover">Kontakt</a>
+    </nav>
+
+    <a href="#contact" class="btn btn--small nav__cta" data-cursor="hover">Napíšte mi</a>
+
+    <button class="nav__burger" id="burger" aria-label="Otvoriť menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Mobilná navigácia">
+      <a href="#about" data-cursor="hover"><span>01</span>O mne</a>
+      <a href="#services" data-cursor="hover"><span>02</span>Služby</a>
+      <a href="#process" data-cursor="hover"><span>03</span>Proces</a>
+      <a href="#work" data-cursor="hover"><span>04</span>Práce</a>
+      <a href="#pricing" data-cursor="hover"><span>05</span>Cenník</a>
+      <a href="#contact" data-cursor="hover"><span>06</span>Kontakt</a>
+    </nav>
+  </div>
+
+  <main id="smooth-content">
+    <!-- ============================================================= -->
+    <!-- HERO                                                          -->
+    <!-- ============================================================= -->
+    <section class="hero" id="hero" data-section>
+      <div class="hero__inner container">
+        <p class="hero__eyebrow reveal-line" data-cursor="hover">
+          <span class="dot"></span> Kreatívne štúdio · Voľné kapacity na projekty
+        </p>
+
+        <h1 class="hero__title">
+          <span class="line"><span data-split>Kreatívne</span></span>
+          <span class="line"><span data-split>vizuály, na</span></span>
+          <span class="line"><span data-split>ktoré značky</span></span>
+          <span class="line accent"><span data-split>nezabudnú.</span></span>
+        </h1>
+
+        <div class="hero__meta">
+          <div class="hero__rotator" aria-hidden="true">
+            <span class="hero__rotator-static">Som</span>
+            <span class="hero__rotator-words" id="rotator">
+              <em>kreatívny dizajnér</em>
+              <em>video producent</em>
+              <em>tvorca obsahu</em>
+              <em>motion umelec</em>
+            </span>
+          </div>
+
+          <div class="hero__cta">
+            <a href="#work" class="btn btn--primary" data-cursor="hover">
+              <span>Pozri portfólio</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost" data-cursor="hover"><span>Kontaktuj ma</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span>Skroluj</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Video produkcia —</span><span>Motion grafika —</span><span>Branding —</span>
+          <span>Tvorba obsahu —</span><span>Vizuálna identita —</span><span>Dizajn tričiek —</span>
+          <span>Video produkcia —</span><span>Motion grafika —</span><span>Branding —</span>
+          <span>Tvorba obsahu —</span><span>Vizuálna identita —</span><span>Dizajn tričiek —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- ABOUT                                                         -->
+    <!-- ============================================================= -->
+    <section class="about" id="about" data-section>
+      <div class="container about__grid">
+        <div class="about__media" data-parallax="0.12">
+          <div class="about__media-frame" data-cursor="view">
+            <img src="images/sharpy-portrait.jpg" alt="Portrét zakladateľa Sharpy Graphix s fotoaparátom" loading="lazy" />
+            <div class="about__media-glow"></div>
+          </div>
+          <div class="about__badge"><span>5+ rokov</span><i>tvorby vizuálov</i></div>
+        </div>
+
+        <div class="about__content">
+          <p class="section__label" data-reveal>(O mne)</p>
+          <h2 class="section__title" data-reveal-words>
+            Štúdio jedného človeka posadnuté <span class="accent">odvážnymi, čistými</span> vizuálmi.
+          </h2>
+          <p class="about__text" data-reveal>
+            Som kreatívec za značkou <strong>Sharpy Graphix</strong> — spájam video, motion a
+            grafický dizajn do identít, ktoré žijú. Od prvého záberu po finálny strih je každý
+            projekt postavený tak, aby sa značka nedala preskrolovať.
+          </p>
+
+          <div class="about__cards">
+            <article class="mini-card" data-tilt data-cursor="hover">
+              <h3>Posadnutý detailom</h3>
+              <p>Pixel-perfect dizajn, kde si každý záber, kerning a prechod zaslúži svoje miesto.</p>
+            </article>
+            <article class="mini-card" data-tilt data-cursor="hover">
+              <h3>Príbeh na prvom mieste</h3>
+              <p>Vizuály s príbehom. Stratégia a emócia pred dekoráciou.</p>
+            </article>
+            <article class="mini-card" data-tilt data-cursor="hover">
+              <h3>Rýchlo a spoľahlivo</h3>
+              <p>Jasný proces, čestné termíny a odovzdanie, na ktorom postavíte launch.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- SERVICES                                                      -->
+    <!-- ============================================================= -->
+    <section class="services" id="services" data-section>
+      <div class="container">
+        <header class="section__head">
+          <p class="section__label" data-reveal>(Služby)</p>
+          <h2 class="section__title" data-reveal-words>Všetko, čo vaša značka potrebuje, aby <span class="accent">sa nedala prehliadnuť.</span></h2>
+        </header>
+
+        <div class="services__grid">
+          <!-- card -->
+          <article class="service" data-cursor="hover" data-reveal-stagger>
+            <span class="service__num">01</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 9l6-3v12l-6-3"/></svg>
+            </div>
+            <h3>Video produkcia</h3>
+            <p>Filmové strihy, reels a brand videá, ktoré zaujmú už v prvej sekunde.</p>
+          </article>
+
+          <article class="service" data-cursor="hover" data-reveal-stagger>
+            <span class="service__num">02</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <h3>Motion grafika</h3>
+            <p>Animované logá, kinetická typografia a prechody so šťavnatým flow.</p>
+          </article>
+
+          <article class="service" data-cursor="hover" data-reveal-stagger>
+            <span class="service__num">03</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7a4 4 0 00-6-6L4 15"/><circle cx="7" cy="17" r="2"/></svg>
+            </div>
+            <h3>Grafický dizajn</h3>
+            <p>Plagáty, náhľady a statické grafiky, ktoré zastavia skrolovanie.</p>
+          </article>
+
+          <article class="service" data-cursor="hover" data-reveal-stagger>
+            <span class="service__num">04</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l4-3 4 3 4-3 4 3v3l-3 1v9H7v-9L4 10z"/></svg>
+            </div>
+            <h3>Dizajn tričiek</h3>
+            <p>Nositeľný artwork a merch koncepty, ktoré budujú skutočnú komunitu.</p>
+          </article>
+
+          <article class="service" data-cursor="hover" data-reveal-stagger>
+            <span class="service__num">05</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+            </div>
+            <h3>Brand identita</h3>
+            <p>Logá, palety a kompletné vizuálne systémy s konzistentnou osobnosťou.</p>
+          </article>
+
+          <article class="service" data-cursor="hover" data-reveal-stagger>
+            <span class="service__num">06</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg>
+            </div>
+            <h3>Sociálne siete</h3>
+            <p>Obsahové systémy a šablóny, vďaka ktorým je feed ostrý a na značku.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PROCESS                                                       -->
+    <!-- ============================================================= -->
+    <section class="process" id="process" data-section>
+      <div class="container">
+        <header class="section__head">
+          <p class="section__label" data-reveal>(Proces)</p>
+          <h2 class="section__title" data-reveal-words>Od nápadu k dopadu v <span class="accent">štyroch krokoch.</span></h2>
+        </header>
+
+        <div class="timeline">
+          <div class="timeline__line"><span class="timeline__progress" id="timelineProgress"></span></div>
+
+          <article class="step" data-reveal-stagger>
+            <span class="step__num">01</span>
+            <h3>Objavovanie</h3>
+            <p>Ponoríme sa do vašej značky, cieľov a publika, aby sme určili ostrý smer.</p>
+          </article>
+          <article class="step" data-reveal-stagger>
+            <span class="step__num">02</span>
+            <h3>Koncept</h3>
+            <p>Moodboardy, style framy a kreatívny nápad, ktorý to celé spojí.</p>
+          </article>
+          <article class="step" data-reveal-stagger>
+            <span class="step__num">03</span>
+            <h3>Tvorba</h3>
+            <p>Dizajn, natáčanie, animácia a strih — každý detail vybrúsený do dokonalosti.</p>
+          </article>
+          <article class="step" data-reveal-stagger>
+            <span class="step__num">04</span>
+            <h3>Odovzdanie</h3>
+            <p>Finálne assety, formáty a zdrojové súbory pripravené na spustenie všade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PORTFOLIO / WORK                                              -->
+    <!-- ============================================================= -->
+    <section class="work" id="work" data-section>
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="section__label" data-reveal>(Vybrané práce)</p>
+            <h2 class="section__title" data-reveal-words>Náhľad do <span class="accent">vizuálov.</span></h2>
+          </div>
+          <a href="https://www.instagram.com/sharpy_graphix/" target="_blank" rel="noopener" class="btn btn--ghost" data-cursor="hover"><span>Pozri Instagram</span></a>
+        </header>
+
+        <div class="gallery" id="gallery">
+          <!-- Masonry items: data-span controls size. Images are CSS gradient placeholders. -->
+          <figure class="gallery__item gallery__item--tall" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-1"></div>
+            <figcaption><span>Brand film</span><i>Motion</i></figcaption>
+          </figure>
+          <figure class="gallery__item" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-2"></div>
+            <figcaption><span>Neónový plagát</span><i>Grafika</i></figcaption>
+          </figure>
+          <figure class="gallery__item" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-3"></div>
+            <figcaption><span>Logo systém</span><i>Branding</i></figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--wide" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-4"></div>
+            <figcaption><span>Kampaňový reel</span><i>Video</i></figcaption>
+          </figure>
+          <figure class="gallery__item" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-5"></div>
+            <figcaption><span>Merch drop</span><i>Tričko</i></figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--tall" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-6"></div>
+            <figcaption><span>Social kit</span><i>Obsah</i></figcaption>
+          </figure>
+          <figure class="gallery__item" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-7"></div>
+            <figcaption><span>Titulková sekvencia</span><i>Motion</i></figcaption>
+          </figure>
+          <figure class="gallery__item" data-cursor="view" data-reveal-stagger>
+            <div class="gallery__media g-grad-8"></div>
+            <figcaption><span>Vizuálna identita</span><i>Branding</i></figcaption>
+          </figure>
+        </div>
+
+        <!-- Instagram profile callout -->
+        <a class="ig" href="https://www.instagram.com/sharpy_graphix/" target="_blank" rel="noopener" data-cursor="hover" data-reveal aria-label="Otvoriť Instagram profil @sharpy_graphix">
+          <span class="ig__avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="ig__text">
+            <strong>@sharpy_graphix</strong>
+            <i>Sledujte najnovšie práce na Instagrame</i>
+          </span>
+          <span class="ig__btn">
+            <span>Sledovať</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PRICING                                                       -->
+    <!-- ============================================================= -->
+    <section class="pricing" id="pricing" data-section>
+      <div class="container">
+        <header class="section__head">
+          <p class="section__label" data-reveal>(Cenník)</p>
+          <h2 class="section__title" data-reveal-words>Jednoduché balíky, <span class="accent">vážne výsledky.</span></h2>
+        </header>
+
+        <div class="pricing__grid">
+          <article class="plan" data-tilt data-cursor="hover" data-reveal-stagger>
+            <header class="plan__head">
+              <h3>Starter</h3>
+              <p class="plan__price">od <strong>€100</strong></p>
+            </header>
+            <p class="plan__desc">Jeden vyladený grafický kúsok.</p>
+            <ul class="plan__list">
+              <li>1 statická grafika</li>
+              <li>2 kolá úprav</li>
+              <li>Zdrojový súbor v cene</li>
+              <li>Dodanie do 48–72 h</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-cursor="hover"><span>Vyber Starter</span></a>
+          </article>
+
+          <article class="plan plan--featured" data-tilt data-cursor="hover" data-reveal-stagger>
+            <span class="plan__tag">Najpopulárnejšie</span>
+            <header class="plan__head">
+              <h3>Pro</h3>
+              <p class="plan__price">od <strong>€300</strong></p>
+            </header>
+            <p class="plan__desc">Grafika plus krátke video, ktoré zastaví skrolovanie.</p>
+            <ul class="plan__list">
+              <li>Balík grafického dizajnu</li>
+              <li>1 krátke zostrihané video</li>
+              <li>Motion grafický intro</li>
+              <li>Neobmedzené úpravy</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block" data-cursor="hover"><span>Vyber Pro</span></a>
+          </article>
+
+          <article class="plan" data-tilt data-cursor="hover" data-reveal-stagger>
+            <header class="plan__head">
+              <h3>Premium</h3>
+              <p class="plan__price">od <strong>€700</strong></p>
+            </header>
+            <p class="plan__desc">Kompletná identita, video a obsahový systém.</p>
+            <ul class="plan__list">
+              <li>Kompletná vizuálna identita</li>
+              <li>Video + motion balík</li>
+              <li>Social content kit</li>
+              <li>Prioritná podpora</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-cursor="hover"><span>Vyber Premium</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- TESTIMONIALS                                                  -->
+    <!-- ============================================================= -->
+    <section class="reviews" id="reviews" data-section>
+      <div class="container">
+        <header class="section__head">
+          <p class="section__label" data-reveal>(Referencie)</p>
+          <h2 class="section__title" data-reveal-words>Slová od <span class="accent">spokojných značiek.</span></h2>
+        </header>
+
+        <div class="reviews__viewport">
+          <div class="reviews__track" id="reviewsTrack">
+            <blockquote class="review">
+              <p>„Sharpy premenil hmlistý nápad na kompletnú vizuálnu identitu za pár dní. Už len samotná motion práca nám strojnásobila engagement."</p>
+              <footer><strong>Lena M.</strong><span>Zakladateľka, Bloom Studio</span></footer>
+            </blockquote>
+            <blockquote class="review">
+              <p>„Rýchly, kreatívny a neskutočne dôsledný na detail. Naše launch video pôsobilo ako intro od Netflixu."</p>
+              <footer><strong>David K.</strong><span>CEO, Northpeak</span></footer>
+            </blockquote>
+            <blockquote class="review">
+              <p>„Branding konečne sedí tomu, aký dobrý náš produkt naozaj je. Ľudia si nás teraz všímajú."</p>
+              <footer><strong>Sara P.</strong><span>Marketing Lead, Volt</span></footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="reviews__dots" id="reviewsDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- FAQ                                                           -->
+    <!-- ============================================================= -->
+    <section class="faq" id="faq" data-section>
+      <div class="container faq__grid">
+        <header class="section__head">
+          <p class="section__label" data-reveal>(Časté otázky)</p>
+          <h2 class="section__title" data-reveal-words>Dobré <span class="accent">vedieť.</span></h2>
+        </header>
+
+        <div class="accordion" id="accordion">
+          <div class="acc">
+            <button class="acc__head" data-cursor="hover" aria-expanded="false">
+              <span>Ako rýchlo viete dodať?</span>
+              <i class="acc__icon"></i>
+            </button>
+            <div class="acc__body"><p>Väčšina statických grafík je hotová do 48–72 hodín. Video a kompletné identity závisia od rozsahu — vždy dostanete jasný termín vopred.</p></div>
+          </div>
+          <div class="acc">
+            <button class="acc__head" data-cursor="hover" aria-expanded="false">
+              <span>Pracujete aj s malými značkami?</span>
+              <i class="acc__icon"></i>
+            </button>
+            <div class="acc__body"><p>Určite. Od začínajúcich zakladateľov po zabehnuté tímy — balíky sa prispôsobia vašej fáze aj rozpočtu.</p></div>
+          </div>
+          <div class="acc">
+            <button class="acc__head" data-cursor="hover" aria-expanded="false">
+              <span>Čo potrebujete na začiatok?</span>
+              <i class="acc__icon"></i>
+            </button>
+            <div class="acc__body"><p>Krátky brief o vašej značke, cieľoch a referenciách. Zvyšok doladíme spolu počas fázy objavovania.</p></div>
+          </div>
+          <div class="acc">
+            <button class="acc__head" data-cursor="hover" aria-expanded="false">
+              <span>Dostanem zdrojové súbory?</span>
+              <i class="acc__icon"></i>
+            </button>
+            <div class="acc__body"><p>Áno — každý balík obsahuje finálne exporty a zdrojové súbory sú dostupné v balíkoch Pro a Premium.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- CONTACT                                                       -->
+    <!-- ============================================================= -->
+    <section class="contact" id="contact" data-section>
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="section__label" data-reveal>(Kontakt)</p>
+          <h2 class="section__title" data-reveal-words>Poďme vytvoriť niečo <span class="accent">nezabudnuteľné.</span></h2>
+          <p class="contact__text" data-reveal>Napíšte mi o vašom projekte a ozvem sa do 24 hodín.</p>
+
+          <ul class="contact__info">
+            <li><span>Email</span><a href="mailto:hello@sharpygraphix.com" data-cursor="hover">hello@sharpygraphix.com</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/sharpy_graphix/" target="_blank" rel="noopener" data-cursor="hover">@sharpy_graphix</a></li>
+            <li><span>Pôsobím</span><p>Slovensko · Pracujem celosvetovo</p></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="field">
+            <input type="text" id="name" name="name" required placeholder=" " data-cursor="hover" />
+            <label for="name">Vaše meno</label>
+          </div>
+          <div class="field">
+            <input type="email" id="email" name="email" required placeholder=" " data-cursor="hover" />
+            <label for="email">Emailová adresa</label>
+          </div>
+          <div class="field">
+            <select id="service" name="service" required data-cursor="hover">
+              <option value="" disabled selected hidden></option>
+              <option>Video produkcia</option>
+              <option>Motion grafika</option>
+              <option>Grafický dizajn</option>
+              <option>Brand identita</option>
+              <option>Dizajn tričiek</option>
+              <option>Niečo iné</option>
+            </select>
+            <label for="service" class="label--static">Služba</label>
+          </div>
+          <div class="field">
+            <textarea id="message" name="message" rows="4" required placeholder=" " data-cursor="hover"></textarea>
+            <label for="message">Vaša správa</label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block" data-cursor="hover">
+            <span>Odoslať správu</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- FOOTER                                                         -->
+  <!-- ============================================================= -->
+  <footer class="footer" data-section>
+    <div class="container">
+      <div class="footer__cta">
+        <a href="#contact" class="footer__big" data-cursor="hover" data-reveal-words>Poďme na to <span class="accent">→</span></a>
+      </div>
+      <div class="footer__bottom">
+        <a href="#hero" class="footer__brand" data-cursor="hover"><span class="nav__mark">S</span> Sharpy<em>Graphix</em></a>
+        <nav class="footer__social" aria-label="Sociálne siete">
+          <a href="https://www.instagram.com/sharpy_graphix/" target="_blank" rel="noopener" data-cursor="hover">Instagram</a>
+          <a href="#" data-cursor="hover">Facebook</a>
+          <a href="#" data-cursor="hover">Behance</a>
+          <a href="#" data-cursor="hover">LinkedIn</a>
+        </nav>
+        <p class="footer__copy">© <span id="year"></span> Sharpy Graphix. Všetky práva vyhradené.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================= -->
+  <!-- LIGHTBOX                                                       -->
+  <!-- ============================================================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Náhľad projektu">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Zavrieť">✕</button>
+    <div class="lightbox__stage" id="lightboxStage"></div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- LIBRARIES (CDN) — deferred                                     -->
+  <!-- ============================================================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <!-- ============================================================= -->
+  <!-- APP SCRIPTS (modular, ES6) — deferred, run after libs          -->
+  <!-- ============================================================= -->
+  <script src="js/cursor.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/three.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

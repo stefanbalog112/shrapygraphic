@@ -1,0 +1,60 @@
+/* ============================================================
+   DESIGN TOKENS — single source of truth
+   (Next.js migration: move to :root in globals or a theme file)
+   ============================================================ */
+:root {
+  /* ---- Brand palette (locked) ---- */
+  --black:      #000000;
+  --dark-blue:  #233D4D;
+  --accent:     #FE7F2D;
+  --light:      #EAECF0;
+
+  /* ---- Derived surfaces ---- */
+  --bg:         #000000;
+  --bg-2:       #050608;
+  --surface:    rgba(35, 61, 77, 0.18);
+  --surface-2:  rgba(35, 61, 77, 0.32);
+  --line:       rgba(234, 236, 240, 0.10);
+  --line-2:     rgba(234, 236, 240, 0.18);
+
+  /* ---- Text ---- */
+  --text:       #EAECF0;
+  --text-dim:   rgba(234, 236, 240, 0.62);
+  --text-faint: rgba(234, 236, 240, 0.38);
+
+  /* ---- Accent variants ---- */
+  --accent-soft: rgba(254, 127, 45, 0.14);
+  --accent-glow: rgba(254, 127, 45, 0.45);
+
+  /* ---- Type ---- */
+  --font: "Space Grotesk", system-ui, -apple-system, sans-serif;
+
+  /* Fluid type scale (clamp) */
+  --fs-hero:   clamp(2.75rem, 9vw, 9rem);
+  --fs-h2:     clamp(2rem, 5vw, 4.25rem);
+  --fs-h3:     clamp(1.25rem, 2vw, 1.6rem);
+  --fs-big:    clamp(3rem, 12vw, 11rem);
+  --fs-body:   clamp(1rem, 1.1vw, 1.15rem);
+  --fs-small:  0.82rem;
+
+  /* ---- Spacing & layout ---- */
+  --container: 1320px;
+  --gutter:    clamp(1.25rem, 5vw, 5rem);
+  --section-y: clamp(6rem, 14vh, 12rem);
+  --radius:    18px;
+  --radius-lg: 28px;
+
+  /* ---- Motion ---- */
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --dur:       0.6s;
+
+  /* ---- Z-index scale ---- */
+  --z-bg:      0;
+  --z-content: 2;
+  --z-nav:     50;
+  --z-cursor:  90;
+  --z-progress:95;
+  --z-loader:  100;
+  --z-lightbox:120;
+}
